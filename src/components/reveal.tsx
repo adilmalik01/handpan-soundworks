@@ -32,7 +32,7 @@ export function Reveal({
           scrollTrigger: {
             trigger: el,
             start: "top 88%",
-            toggleActions: "play none none none",
+            once: true,
           },
         },
       );

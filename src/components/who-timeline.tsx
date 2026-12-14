@@ -20,7 +20,6 @@ export function WhoTimeline({ locale }: { locale: Locale }) {
 
       if (prefersReducedMotion()) {
         if (progress) gsap.set(progress, { scaleY: 1 });
-        items.forEach((item) => gsap.set(item, { clearProps: "all" }));
         return;
       }
 
@@ -38,7 +37,7 @@ export function WhoTimeline({ locale }: { locale: Locale }) {
             scrollTrigger: {
               trigger: heading,
               start: "top 85%",
-              toggleActions: "play none none none",
+              once: true,
             },
           },
         );
@@ -75,7 +74,7 @@ export function WhoTimeline({ locale }: { locale: Locale }) {
           scrollTrigger: {
             trigger: item,
             start: "top 86%",
-            toggleActions: "play none none none",
+            once: true,
           },
           defaults: { ease: "power3.out" },
         });

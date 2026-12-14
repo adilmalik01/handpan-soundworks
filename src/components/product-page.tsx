@@ -11,6 +11,7 @@ import { ui } from "@/content/ui";
 import { shopCopy } from "@/content/pages";
 import { useCart } from "./cart-context";
 import { PageBanner } from "./page-banner";
+import { ProductCard } from "./product-card";
 
 export function ProductPage({ locale, product }: { locale: Locale; product: Product }) {
   const { add } = useCart();
@@ -160,13 +161,7 @@ export function ProductPage({ locale, product }: { locale: Locale; product: Prod
             <span className="mx-auto mt-3 mb-10 block h-[3px] w-9 rounded-full bg-amber" aria-hidden />
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((item) => (
-                <Link key={item.slug} href={lp(locale, `/shop/${item.slug}`)} className="group text-center">
-                  <div className="relative mx-auto h-[160px] w-[160px] overflow-hidden rounded-full bg-[#f5f5f5] shadow-[0_10px_24px_rgba(0,0,0,0.08)]">
-                    <Image src={item.image} alt="" fill sizes="160px" className="object-cover transition duration-700 group-hover:scale-105" />
-                  </div>
-                  <p className="mt-4 min-h-10 text-[14px] font-semibold leading-snug text-ink">{item.name[locale]}</p>
-                  <p className="mt-1 text-sm text-[#888]">{money(item.price, locale)}</p>
-                </Link>
+                <ProductCard key={item.slug} locale={locale} product={item} size="sm" />
               ))}
             </div>
           </section>

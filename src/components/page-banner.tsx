@@ -18,7 +18,8 @@ export function PageBanner({
         alt=""
         fill
         priority
-        className="scale-105 object-cover transition-transform duration-[1.4s] ease-out motion-reduce:scale-100 motion-reduce:transition-none"
+        quality={70}
+        className="object-cover"
         sizes="100vw"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
@@ -33,7 +34,7 @@ export function PageBanner({
         </h1>
         <span className="mt-4 block h-[3px] w-14 rounded-full bg-amber" aria-hidden />
         {lead ? (
-          <p className="mt-5 max-w-2xl text-[16px] leading-8 text-white/82 md:text-[17px]">{lead}</p>
+          <p className="mt-5 max-w-2xl text-[16px] leading-8 text-white/80 md:text-[17px]">{lead}</p>
         ) : null}
       </div>
     </section>

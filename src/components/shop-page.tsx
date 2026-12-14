@@ -1,15 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { lp } from "@/i18n/config";
 import { shopCopy } from "@/content/pages";
 import { categories, products, type Category } from "@/data/products";
-import { money } from "@/lib/money";
-import { ui } from "@/content/ui";
 import { PageBanner } from "./page-banner";
+import { ProductCard } from "./product-card";
 
 export function ShopPage({
   locale,
@@ -141,28 +139,7 @@ export function ShopPage({
           ) : (
             <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
               {visible.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={lp(locale, `/shop/${item.slug}`)}
-                  className="group text-center"
-                >
-                  <div className="relative mx-auto h-[200px] w-[200px] overflow-hidden rounded-full bg-[#f5f5f5] shadow-[0_10px_28px_rgba(0,0,0,0.08)]">
-                    <Image
-                      src={item.image}
-                      alt={item.name[locale]}
-                      fill
-                      sizes="200px"
-                      className="object-cover transition duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <h2 className="mt-5 min-h-12 px-2 text-[15px] font-semibold leading-snug text-ink">
-                    {item.name[locale]}
-                  </h2>
-                  <p className="mt-2 text-[14px] font-medium text-[#888]">{money(item.price, locale)}</p>
-                  <span className="mt-3 inline-block text-sm font-semibold text-amber-deep">
-                    {ui.viewDetails[locale]} →
-                  </span>
-                </Link>
+                <ProductCard key={item.slug} locale={locale} product={item} size="lg" />
               ))}
             </div>
           )}

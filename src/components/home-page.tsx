@@ -1,20 +1,27 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import type { Locale } from "@/i18n/config";
 import { lp } from "@/i18n/config";
 import { home } from "@/content/home";
-import { ui } from "@/content/ui";
 import { products } from "@/data/products";
-import { money } from "@/lib/money";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { HeroCarousel } from "./hero-carousel";
 import { Icon } from "./icons";
+import { ProductCard } from "./product-card";
 import { Reveal } from "./reveal";
-import { ScrollRotatePan } from "./scroll-rotate-pan";
-import { WhoTimeline } from "./who-timeline";
+
+const WhoTimeline = dynamic(
+  () => import("./who-timeline").then((mod) => ({ default: mod.WhoTimeline })),
+  { ssr: false, loading: () => <div className="min-h-[420px] bg-white" aria-hidden /> },
+);
+const ScrollRotatePan = dynamic(
+  () => import("./scroll-rotate-pan").then((mod) => ({ default: mod.ScrollRotatePan })),
+  { ssr: false, loading: () => <div className="min-h-[40vh] bg-ink" aria-hidden /> },
+);
 
 function Count({
   value,
@@ -50,7 +57,7 @@ function Count({
         scrollTrigger: {
           trigger: el,
           start: "top 92%",
-          toggleActions: "play none none none",
+          once: true,
         },
         onUpdate: () => format(state.current),
       });
@@ -116,7 +123,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 100vw"
-                      className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                      quality={70}
+                      className="object-cover transition duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col px-[18px] pb-5 pt-4">
@@ -162,21 +170,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               </button>
             </div>
             <div ref={scroller} className="no-scrollbar flex snap-x justify-start gap-6 overflow-x-auto px-1 pb-2 sm:px-12">
-              {products.map((item) => (
-                <Link
+              {products.slice(0, 8).map((item) => (
+                <ProductCard
                   key={item.slug}
-                  href={lp(locale, `/shop/${item.slug}`)}
-                  className="group w-[200px] shrink-0 snap-start text-center"
-                >
-                  <div className="relative mx-auto h-[180px] w-[180px] overflow-hidden rounded-full bg-[#f5f5f5] shadow-[0_10px_28px_rgba(0,0,0,0.1)]">
-                    <Image src={item.image} alt="" fill sizes="180px" className="object-cover transition duration-700 group-hover:scale-105" />
-                    <span className="absolute inset-0 grid place-items-center bg-ink/0 text-[13px] font-semibold text-white opacity-0 transition group-hover:bg-ink/45 group-hover:opacity-100">
-                      {ui.viewDetails[locale]}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 min-h-10 px-1 text-[15px] font-semibold leading-snug text-ink">{item.name[locale]}</h3>
-                  <p className="mt-1.5 text-[13.5px] font-medium text-[#888]">{money(item.price, locale)}</p>
-                </Link>
+                  locale={locale}
+                  product={item}
+                  size="md"
+                  className="w-[200px] shrink-0 snap-start"
+                />
               ))}
             </div>
           </div>
@@ -216,7 +217,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <section className="relative overflow-hidden px-5 py-24 md:px-8">
-        <Image src="/images/map/map-2.png" alt="" fill sizes="100vw" className="object-cover opacity-25" />
+        <Image src="/images/map/map-2.png" alt="" fill sizes="100vw" quality={60} className="object-cover opacity-25" />
         <div className="absolute inset-0 bg-[#f7f9fb]/90" />
         <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
           <div>
@@ -247,7 +248,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <ScrollRotatePan alt={locale === "zh" ? "手碟" : "Handpan"} />
 
       <section className="relative overflow-hidden px-5 py-20 md:px-8 md:py-24">
-        <Image src="/images/map/map-1.png" alt="" fill sizes="100vw" className="object-cover object-center" />
+        <Image src="/images/map/map-1.png" alt="" fill sizes="100vw" quality={70} className="object-cover object-center" />
         <div className="absolute inset-0 bg-black/72" />
         <div className="relative mx-auto w-full max-w-[980px] text-center text-white">
           <h2 className="text-[30px] font-bold leading-tight tracking-tight md:text-[42px]">{home.closeTitle[locale]}</h2>

@@ -1,35 +1,61 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 import { CartProvider } from "./cart-context";
-import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/gsap";
 
 export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
-    // Anchor so ScrollTrigger refresh never starts on a disposable "once" trigger.
-    const anchor = ScrollTrigger.create({ start: 0, end: 1 });
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
 
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-    });
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+    const boot = async () => {
+      const [{ default: Lenis }, { gsap, ScrollTrigger }] = await Promise.all([
+        import("lenis"),
+        import("@/lib/gsap"),
+      ]);
+      if (cancelled) return;
+
+      const lenis = new Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+      });
+
+      lenis.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+
+      cleanup = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
     };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    const start = () => {
+      void boot();
+    };
+
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(start, { timeout: 1800 });
+    } else {
+      timeoutId = window.setTimeout(start, 900);
+    }
 
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      anchor.kill();
+      cancelled = true;
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      cleanup?.();
     };
   }, []);
 

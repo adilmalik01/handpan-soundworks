@@ -18,7 +18,7 @@ const SLIDES = [
 ] as const;
 
 const HOLD_MS = 4800;
-const FADE = 1.4;
+const FADE = 1.1;
 
 export function HeroCarousel({ locale }: { locale: Locale }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -36,49 +36,52 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
     }
   }, []);
 
-  const goTo = useCallback((next: number) => {
-    const root = slidesRef.current;
-    const current = activeRef.current;
-    if (!root || busyRef.current || next === current) return;
+  const goTo = useCallback(
+    (next: number) => {
+      const root = slidesRef.current;
+      const current = activeRef.current;
+      if (!root || busyRef.current || next === current) return;
 
-    const layers = gsap.utils.toArray<HTMLElement>(".hero-slide", root);
-    const outgoing = layers[current];
-    const incoming = layers[next];
-    if (!outgoing || !incoming) return;
+      const layers = gsap.utils.toArray<HTMLElement>(".hero-slide", root);
+      const outgoing = layers[current];
+      const incoming = layers[next];
+      if (!outgoing || !incoming) return;
 
-    busyRef.current = true;
-    clearTimer();
+      busyRef.current = true;
+      clearTimer();
 
-    if (prefersReducedMotion()) {
-      layers.forEach((layer, index) => {
-        gsap.set(layer, { opacity: index === next ? 1 : 0, zIndex: index === next ? 2 : 1, scale: 1 });
-      });
-      activeRef.current = next;
-      setActive(next);
-      busyRef.current = false;
-      return;
-    }
+      if (prefersReducedMotion()) {
+        layers.forEach((layer, index) => {
+          gsap.set(layer, { opacity: index === next ? 1 : 0, zIndex: index === next ? 2 : 1 });
+        });
+        activeRef.current = next;
+        setActive(next);
+        busyRef.current = false;
+        return;
+      }
 
-    gsap.killTweensOf(layers);
-    gsap.set(incoming, { opacity: 0, zIndex: 3, scale: 1.045 });
-    gsap.set(outgoing, { zIndex: 2 });
+      gsap.killTweensOf(layers);
+      gsap.set(incoming, { opacity: 0, zIndex: 3 });
+      gsap.set(outgoing, { zIndex: 2 });
 
-    gsap
-      .timeline({
-        defaults: { ease: "power2.inOut" },
-        onComplete: () => {
-          layers.forEach((layer, index) => {
-            if (index !== next) gsap.set(layer, { opacity: 0, zIndex: 1, scale: 1 });
-          });
-          gsap.set(incoming, { opacity: 1, zIndex: 2, scale: 1 });
-          activeRef.current = next;
-          setActive(next);
-          busyRef.current = false;
-        },
-      })
-      .to(incoming, { opacity: 1, scale: 1, duration: FADE }, 0)
-      .to(outgoing, { opacity: 0, scale: 1.02, duration: FADE }, 0.12);
-  }, [clearTimer]);
+      gsap
+        .timeline({
+          defaults: { ease: "power2.inOut" },
+          onComplete: () => {
+            layers.forEach((layer, index) => {
+              if (index !== next) gsap.set(layer, { opacity: 0, zIndex: 1 });
+            });
+            gsap.set(incoming, { opacity: 1, zIndex: 2 });
+            activeRef.current = next;
+            setActive(next);
+            busyRef.current = false;
+          },
+        })
+        .to(incoming, { opacity: 1, duration: FADE }, 0)
+        .to(outgoing, { opacity: 0, duration: FADE }, 0.08);
+    },
+    [clearTimer],
+  );
 
   const scheduleNext = useCallback(() => {
     clearTimer();
@@ -91,12 +94,14 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
   useGSAP(
     () => {
       if (!sectionRef.current || prefersReducedMotion()) return;
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".hero-slide.is-first", { scale: 1.08, duration: 1.8 }).from(
-        ".hero-copy > *",
-        { y: 36, opacity: 0, duration: 0.9, stagger: 0.12 },
-        0.15,
-      );
+      gsap.from(".hero-copy > *", {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: "power3.out",
+        delay: 0.05,
+      });
     },
     { scope: sectionRef },
   );
@@ -120,8 +125,8 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
         {SLIDES.map((slide, index) => (
           <div
             key={slide.src}
-            className={`hero-slide absolute inset-0 will-change-[opacity,transform] ${
-              index === 0 ? "is-first opacity-100" : "opacity-0"
+            className={`hero-slide absolute inset-0 will-change-[opacity] ${
+              index === 0 ? "opacity-100" : "opacity-0"
             }`}
             style={{ zIndex: index === 0 ? 2 : 1 }}
             aria-hidden={index !== active}
@@ -131,6 +136,9 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
               alt=""
               fill
               priority={index === 0}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "low"}
+              quality={70}
               sizes="100vw"
               className={`object-cover ${slide.position}`}
             />
@@ -186,7 +194,7 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
                     <span
                       key={`${active}-${paused ? "pause" : "play"}`}
                       className={`absolute inset-y-0 left-0 rounded-full bg-amber ${
-                        paused ? "w-full" : "hero-progress-fill"
+                        paused ? "w-full scale-x-100" : "hero-progress-fill"
                       }`}
                     />
                   ) : null}
