@@ -10,6 +10,7 @@ import { money } from "@/lib/money";
 import { ui } from "@/content/ui";
 import { shopCopy } from "@/content/pages";
 import { useCart } from "./cart-context";
+import { PageBanner } from "./page-banner";
 
 export function ProductPage({ locale, product }: { locale: Locale; product: Product }) {
   const { add } = useCart();
@@ -44,6 +45,12 @@ export function ProductPage({ locale, product }: { locale: Locale; product: Prod
 
   return (
     <div className="bg-white">
+      <PageBanner
+        title={product.name[locale]}
+        lead={product.summary[locale]}
+        image="/images/banners/banner-11.png"
+        eyebrow={categoryLabel(product.category, locale)}
+      />
       <div className="mx-auto w-full max-w-[1100px] px-5 py-10 md:px-8 md:py-14">
         <p className="text-sm text-muted">
           <Link href={lp(locale)} className="hover:text-ink">
@@ -93,7 +100,7 @@ export function ProductPage({ locale, product }: { locale: Locale; product: Prod
               </label>
               <button
                 type="button"
-                onClick={() => add(product.slug, qty, ui.added[locale])}
+                onClick={() => add(product.slug, qty)}
                 className="inline-flex h-12 items-center justify-center rounded-md bg-amber px-7 text-[15px] font-semibold text-white transition hover:bg-amber-deep"
               >
                 {shopCopy.add[locale]}

@@ -9,11 +9,12 @@ import { home } from "@/content/home";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 const SLIDES = [
-  { src: "/images/hero.png", position: "object-[center_30%]" },
-  { src: "/images/life-workshop.png", position: "object-center" },
-  { src: "/images/life-tuning.png", position: "object-center" },
-  { src: "/images/life-craft.png", position: "object-[center_40%]" },
-  { src: "/images/life-bronze.png", position: "object-center" },
+  { src: "/images/life/workshop.png", position: "object-center" },
+  { src: "/images/life/tuning.png", position: "object-center" },
+  { src: "/images/life/craft.png", position: "object-[center_40%]" },
+  { src: "/images/life/performance.png", position: "object-center" },
+  { src: "/images/life/bronze.png", position: "object-center" },
+  { src: "/images/banners/banner-9.png", position: "object-center" },
 ] as const;
 
 const HOLD_MS = 4800;

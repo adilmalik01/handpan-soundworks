@@ -21,6 +21,7 @@ import { getProduct } from "@/data/products";
 import { money } from "@/lib/money";
 import { useCart } from "./cart-context";
 import { InquiryForm } from "./inquiry-form";
+import { PageBanner } from "./page-banner";
 
 function textOf(value: string | Record<Locale, string>, locale: Locale) {
   return typeof value === "string" ? value : value[locale];
@@ -29,27 +30,22 @@ function textOf(value: string | Record<Locale, string>, locale: Locale) {
 function Band({
   title,
   lead,
+  image = "/images/banners/banner-9.png",
+  eyebrow,
 }: {
   locale: Locale;
   title: string;
   lead: string;
   image?: string;
+  eyebrow?: string;
 }) {
-  return (
-    <section className="border-b border-line bg-white px-5 py-12 text-center md:px-8 md:py-16">
-      <div className="mx-auto w-full max-w-[900px]">
-        <h1 className="text-[32px] font-bold tracking-tight text-ink md:text-[40px]">{title}</h1>
-        <span className="mx-auto mt-3 block h-[3px] w-10 rounded-full bg-amber" aria-hidden />
-        <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-7 text-muted">{lead}</p>
-      </div>
-    </section>
-  );
+  return <PageBanner title={title} lead={lead} image={image} eyebrow={eyebrow} />;
 }
 
 export function AboutView({ locale }: { locale: Locale }) {
   return (
     <div>
-      <Band locale={locale} title={about.title[locale]} lead={about.lead[locale]} image="/images/life-workshop.png" />
+      <Band locale={locale} title={about.title[locale]} lead={about.lead[locale]} image="/images/banners/banner-3.png" eyebrow={locale === "zh" ? "关于我们" : "About"} />
       <div className="mx-auto flex w-full max-w-[1100px] flex-wrap gap-3 px-5 py-8 md:px-8">
         <Link href={lp(locale, "/partner")} className="inline-flex h-12 items-center rounded-md bg-amber px-5 font-semibold text-white">
           {about.primary[locale]}
@@ -69,7 +65,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="relative min-h-[320px] overflow-hidden rounded-[28px]">
-          <Image src="/images/life-tuning.png" alt="" fill className="object-cover" sizes="480px" />
+          <Image src="/images/diff/diff-2.png" alt="" fill className="object-cover" sizes="480px" />
         </div>
       </section>
       <section className="bg-paper px-5 py-20 md:px-8">
@@ -142,21 +138,22 @@ export function AboutView({ locale }: { locale: Locale }) {
 export function PartnerView({ locale }: { locale: Locale }) {
   return (
     <div className="bg-white">
-      <section className="border-b border-line px-5 py-12 text-center md:px-8 md:py-16">
-        <div className="mx-auto w-full max-w-[900px]">
-          <h1 className="text-[32px] font-bold tracking-tight text-ink md:text-[42px]">{partnerPage.title[locale]}</h1>
-          <span className="mx-auto mt-3 block h-[3px] w-10 rounded-full bg-amber" aria-hidden />
-          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-7 text-muted">{partnerPage.lead[locale]}</p>
-          <a
-            href="#partner-form"
-            className="mt-8 inline-flex h-12 items-center justify-center rounded-md bg-amber px-6 font-semibold text-white transition hover:bg-amber-deep"
-          >
-            {partnerPage.cta[locale]}
-          </a>
-        </div>
-      </section>
+      <PageBanner
+        title={partnerPage.title[locale]}
+        lead={partnerPage.lead[locale]}
+        image="/images/partners/partner-1.png"
+        eyebrow={locale === "zh" ? "合作" : "Partner"}
+      />
+      <div className="mx-auto w-full max-w-[1100px] px-5 py-8 md:px-8">
+        <a
+          href="#partner-form"
+          className="inline-flex h-12 items-center justify-center rounded-md bg-amber px-6 font-semibold text-white transition hover:bg-amber-deep"
+        >
+          {partnerPage.cta[locale]}
+        </a>
+      </div>
 
-      <section className="mx-auto w-full max-w-[1100px] px-5 py-14 md:px-8">
+      <section className="mx-auto w-full max-w-[1100px] px-5 pb-14 md:px-8">
         <h2 className="text-center text-[28px] font-bold tracking-tight">{partnerPage.pathsTitle[locale]}</h2>
         <span className="mx-auto mt-3 mb-3 block h-[3px] w-9 rounded-full bg-amber" aria-hidden />
         <p className="mx-auto max-w-2xl text-center text-[15px] text-muted">{partnerPage.pathsLead[locale]}</p>
@@ -206,7 +203,7 @@ export function FaqView({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState("0-0");
   return (
     <div>
-      <Band locale={locale} title={faqPage.title[locale]} lead={faqPage.lead[locale]} image="/images/life-bronze.png" />
+      <Band locale={locale} title={faqPage.title[locale]} lead={faqPage.lead[locale]} image="/images/banners/banner-4.png" eyebrow="FAQ" />
       <div className="mx-auto w-full max-w-[860px] px-5 py-16 md:px-8">
         {faqPage.groups.map((group, groupIndex) => (
           <section key={group.title.en} className="mb-10">
@@ -261,7 +258,8 @@ export function NewsView({ locale }: { locale: Locale }) {
         locale={locale}
         title={locale === "zh" ? "资讯与手记" : "News & Insights"}
         lead={locale === "zh" ? "关于调音、供应，以及下单前如何读一个音阶。" : "Notes on tuning, supply, and how to read a scale before you order."}
-        image="/images/life-craft.png"
+        image="/images/banners/banner-15.png"
+        eyebrow={locale === "zh" ? "资讯" : "News"}
       />
       <div className="mx-auto grid w-full max-w-[1100px] gap-6 px-5 py-16 md:px-8">
         {newsArticles.map((article) => (
@@ -287,23 +285,22 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
   const article = newsArticles.find((item) => item.slug === slug);
   if (!article) return null;
   return (
-    <article className="mx-auto w-full max-w-[760px] px-5 py-14 md:px-8">
-      <Link href={lp(locale, "/news")} className="text-sm text-muted hover:text-ink">
-        ← {locale === "zh" ? "返回资讯" : "Back to news"}
-      </Link>
-      <time className="mt-6 block text-xs uppercase tracking-[0.14em] text-amber-deep" dateTime={article.date}>
-        {article.date}
-      </time>
-      <h1 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">
-        {article.title[locale]}
-      </h1>
-      <div className="relative mt-8 h-72 overflow-hidden rounded-[28px] md:h-96">
-        <Image src={article.image} alt="" fill className="object-cover" sizes="760px" priority />
-      </div>
-      <div className="mt-8 grid gap-5 text-[17px] leading-8 text-ink/80">
-        {article.paragraphs.map((paragraph) => (
-          <p key={paragraph.en}>{paragraph[locale]}</p>
-        ))}
+    <article>
+      <PageBanner
+        title={article.title[locale]}
+        lead={article.excerpt[locale]}
+        image={article.image}
+        eyebrow={article.date}
+      />
+      <div className="mx-auto w-full max-w-[760px] px-5 py-14 md:px-8">
+        <Link href={lp(locale, "/news")} className="text-sm text-muted hover:text-ink">
+          ← {locale === "zh" ? "返回资讯" : "Back to news"}
+        </Link>
+        <div className="mt-8 grid gap-5 text-[17px] leading-8 text-ink/80">
+          {article.paragraphs.map((paragraph) => (
+            <p key={paragraph.en}>{paragraph[locale]}</p>
+          ))}
+        </div>
       </div>
     </article>
   );
@@ -312,7 +309,7 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
 export function HelpView({ locale }: { locale: Locale }) {
   return (
     <div>
-      <Band locale={locale} title={helpPage.title[locale]} lead={helpPage.lead[locale]} image="/images/detail.jpg" />
+      <Band locale={locale} title={helpPage.title[locale]} lead={helpPage.lead[locale]} image="/images/banners/banner-12.png" eyebrow={locale === "zh" ? "帮助" : "Help"} />
       <section className="mx-auto grid w-full max-w-[1100px] gap-8 px-5 py-16 md:px-8 lg:grid-cols-[0.7fr_1.3fr]">
         <ul className="grid gap-3">
           {helpPage.cards.map((card) => (
@@ -338,26 +335,37 @@ export function HelpView({ locale }: { locale: Locale }) {
 
 export function LegalView({ locale, page }: { locale: Locale; page: keyof typeof legalPages }) {
   const copy = legalPages[page];
+  const bannerByPage: Record<keyof typeof legalPages, string> = {
+    privacy: "/images/banners/banner-19.png",
+    terms: "/images/banners/banner-20.png",
+    cookies: "/images/banners/banner-21.png",
+  };
   return (
-    <article className="mx-auto w-full max-w-[760px] px-5 py-16 md:px-8">
-      <p className="text-sm text-muted">{copy.updated[locale]}</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">{copy.title[locale]}</h1>
-      <div className="mt-8 grid gap-8">
-        {copy.sections.map((section) => (
-          <section key={section.title.en}>
-            <h2 className="text-xl font-semibold">{section.title[locale]}</h2>
-            <p className="mt-2 text-[15px] leading-7 text-muted">{section.body[locale]}</p>
-          </section>
-        ))}
-      </div>
-    </article>
+    <div>
+      <PageBanner
+        title={copy.title[locale]}
+        lead={copy.updated[locale]}
+        image={bannerByPage[page] ?? "/images/banners/banner-19.png"}
+        eyebrow={locale === "zh" ? "条款" : "Legal"}
+      />
+      <article className="mx-auto w-full max-w-[760px] px-5 py-16 md:px-8">
+        <div className="grid gap-8">
+          {copy.sections.map((section) => (
+            <section key={section.title.en}>
+              <h2 className="text-xl font-semibold">{section.title[locale]}</h2>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{section.body[locale]}</p>
+            </section>
+          ))}
+        </div>
+      </article>
+    </div>
   );
 }
 
 export function ScaleView({ locale }: { locale: Locale }) {
   return (
     <div>
-      <Band locale={locale} title={scaleLibrary.title[locale]} lead={scaleLibrary.lead[locale]} image="/images/pan-3.jpg" />
+      <Band locale={locale} title={scaleLibrary.title[locale]} lead={scaleLibrary.lead[locale]} image="/images/banners/banner-10.png" eyebrow={locale === "zh" ? "音阶库" : "Scale Library"} />
       <div className="mx-auto grid w-full max-w-[1100px] gap-4 px-5 py-16 sm:grid-cols-2 md:px-8">
         {scaleLibrary.families.map((family) => (
           <article key={family.name} className="rounded-3xl border border-line p-6">
@@ -378,7 +386,13 @@ export function PartnershipView({ locale, slug }: { locale: Locale; slug: string
   if (!page) return null;
   return (
     <div>
-      <Band locale={locale} title={page.title[locale]} lead={page.lead[locale]} image={page.image} />
+      <Band
+        locale={locale}
+        title={page.title[locale]}
+        lead={page.lead[locale]}
+        image={page.image}
+        eyebrow={locale === "zh" ? "合作路径" : "Partnership"}
+      />
       <section className="mx-auto grid w-full max-w-[1100px] gap-10 px-5 py-16 md:px-8 lg:grid-cols-[0.9fr_1.1fr]">
         <ul className="grid gap-3">
           {page.points.map((point) => (
@@ -409,9 +423,14 @@ export function CartView({ locale }: { locale: Locale }) {
   const subtotal = rows.reduce((sum, row) => sum + row.product.price * row.line.qty, 0);
 
   return (
-    <div className="mx-auto w-full max-w-[900px] px-5 py-14 md:px-8">
-      <h1 className="text-4xl font-semibold tracking-tight">{cartCopy.title[locale]}</h1>
-      <p className="mt-3 text-muted">{cartCopy.lead[locale]}</p>
+    <div>
+      <PageBanner
+        title={cartCopy.title[locale]}
+        lead={cartCopy.lead[locale]}
+        image="/images/banners/banner-16.png"
+        eyebrow={locale === "zh" ? "购物车" : "Cart"}
+      />
+      <div className="mx-auto w-full max-w-[900px] px-5 py-14 md:px-8">
       {rows.length === 0 ? (
         <div className="mt-10 rounded-3xl bg-paper px-6 py-14 text-center">
           <p>{cartCopy.empty[locale]}</p>
@@ -467,6 +486,7 @@ export function CartView({ locale }: { locale: Locale }) {
           </div>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
@@ -511,42 +531,48 @@ export function AccountView({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[560px] px-5 py-16 md:px-8">
-      <h1 className="text-4xl font-semibold tracking-tight">{accountCopy.title[locale]}</h1>
-      <p className="mt-3 text-muted">{accountCopy.lead[locale]}</p>
-      {session ? (
-        <div className="mt-8 rounded-3xl bg-paper p-6">
-          <p className="text-sm text-muted">{accountCopy.welcome[locale]}</p>
-          <p className="mt-2 text-xl font-semibold">{session.name}</p>
-          <p className="text-muted">{session.email}</p>
-          <button
-            type="button"
-            className="mt-6 h-11 rounded-md border border-line px-4"
-            onClick={() => {
-              localStorage.removeItem(SESSION_KEY);
-              window.dispatchEvent(new Event(SESSION_EVENT));
-            }}
-          >
-            {accountCopy.signOut[locale]}
-          </button>
-        </div>
-      ) : (
-        <form onSubmit={onSubmit} className="mt-8 grid gap-4">
-          <label className="grid gap-2 text-sm font-medium">
-            {accountCopy.email[locale]}
-            <input name="email" type="email" required autoComplete="email" className="rounded-xl border border-line px-4 py-3" />
-          </label>
-          <label className="grid gap-2 text-sm font-medium">
-            {accountCopy.password[locale]}
-            <input name="password" type="password" required minLength={8} autoComplete="current-password" className="rounded-xl border border-line px-4 py-3" />
-          </label>
-          <p className="text-sm text-muted">{accountCopy.hint[locale]}</p>
-          {error ? <p className="text-sm text-red-700">{accountCopy.error[locale]}</p> : null}
-          <button type="submit" className="h-12 rounded-md bg-amber font-semibold text-white">
-            {accountCopy.signIn[locale]}
-          </button>
-        </form>
-      )}
+    <div>
+      <PageBanner
+        title={accountCopy.title[locale]}
+        lead={accountCopy.lead[locale]}
+        image="/images/banners/banner-18.png"
+        eyebrow={locale === "zh" ? "账户" : "Account"}
+      />
+      <div className="mx-auto w-full max-w-[560px] px-5 py-16 md:px-8">
+        {session ? (
+          <div className="rounded-3xl bg-paper p-6">
+            <p className="text-sm text-muted">{accountCopy.welcome[locale]}</p>
+            <p className="mt-2 text-xl font-semibold">{session.name}</p>
+            <p className="text-muted">{session.email}</p>
+            <button
+              type="button"
+              className="mt-6 h-11 rounded-md border border-line px-4"
+              onClick={() => {
+                localStorage.removeItem(SESSION_KEY);
+                window.dispatchEvent(new Event(SESSION_EVENT));
+              }}
+            >
+              {accountCopy.signOut[locale]}
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={onSubmit} className="grid gap-4">
+            <label className="grid gap-2 text-sm font-medium">
+              {accountCopy.email[locale]}
+              <input name="email" type="email" required autoComplete="email" className="rounded-xl border border-line px-4 py-3" />
+            </label>
+            <label className="grid gap-2 text-sm font-medium">
+              {accountCopy.password[locale]}
+              <input name="password" type="password" required minLength={8} autoComplete="current-password" className="rounded-xl border border-line px-4 py-3" />
+            </label>
+            <p className="text-sm text-muted">{accountCopy.hint[locale]}</p>
+            {error ? <p className="text-sm text-red-700">{accountCopy.error[locale]}</p> : null}
+            <button type="submit" className="h-12 rounded-md bg-amber font-semibold text-white">
+              {accountCopy.signIn[locale]}
+            </button>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

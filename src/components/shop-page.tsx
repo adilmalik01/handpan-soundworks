@@ -9,6 +9,7 @@ import { shopCopy } from "@/content/pages";
 import { categories, products, type Category } from "@/data/products";
 import { money } from "@/lib/money";
 import { ui } from "@/content/ui";
+import { PageBanner } from "./page-banner";
 
 export function ShopPage({
   locale,
@@ -42,24 +43,12 @@ export function ShopPage({
 
   return (
     <div className="bg-white">
-      <section className="border-b border-line px-5 py-10 md:px-8 md:py-14">
-        <div className="mx-auto w-full max-w-[1200px] text-center">
-          <p className="text-sm text-muted">
-            <Link href={lp(locale)} className="hover:text-ink">
-              {locale === "zh" ? "首页" : "Home"}
-            </Link>
-            {" / "}
-            {copy.title[locale]}
-          </p>
-          <h1 className="mt-3 text-[32px] font-bold tracking-tight text-ink md:text-[40px]">
-            {activeCategory ? activeCategory.label[locale] : copy.title[locale]}
-          </h1>
-          <span className="mx-auto mt-3 block h-[3px] w-10 rounded-full bg-amber" aria-hidden />
-          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-7 text-muted">
-            {activeCategory ? activeCategory.blurb[locale] : copy.lead[locale]}
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title={activeCategory ? activeCategory.label[locale] : copy.title[locale]}
+        lead={activeCategory ? activeCategory.blurb[locale] : copy.lead[locale]}
+        image="/images/banners/banner-7.png"
+        eyebrow={locale === "zh" ? "商店" : "Shop"}
+      />
 
       <section className="mx-auto grid w-full max-w-[1200px] gap-8 px-5 py-12 md:px-8 lg:grid-cols-[240px_1fr]">
         <aside className="h-fit rounded-[14px] border border-line bg-[#fafafa] p-5 lg:sticky lg:top-24">

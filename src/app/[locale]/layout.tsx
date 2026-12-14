@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { isLocale, locales, type Locale } from "@/i18n/config";
+import { CartAddedModal } from "@/components/cart-added-modal";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { HtmlLang } from "@/components/html-lang";
@@ -38,6 +39,7 @@ export default async function LocaleLayout({
         {children}
       </div>
       <Footer locale={locale} />
+      <CartAddedModal locale={locale} />
     </Providers>
   );
 }

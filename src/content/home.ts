@@ -66,7 +66,7 @@ export const home = {
   ),
   diff: [
     {
-      image: "/images/mg/feature-stable.jpg",
+      image: "/images/diff/diff-1.jpg",
       title: s("Stable Sound Quality", "稳定音质"),
       body: s(
         "Every instrument passes through our quality control process. Sound consistency is tested, documented, and maintained across batches so your customers hear a predictable result.",
@@ -74,7 +74,7 @@ export const home = {
       ),
     },
     {
-      image: "/images/mg/feature-range.jpg",
+      image: "/images/diff/diff-2.png",
       title: s("Multi-Level Product Range", "多层次产品"),
       body: s(
         "From beginner-friendly instruments to extended professional handpans, we offer multiple tiers for different markets and price points without lowering the standard.",
@@ -82,7 +82,7 @@ export const home = {
       ),
     },
     {
-      image: "/images/mg/feature-scale.jpg",
+      image: "/images/diff/diff-3.png",
       title: s("Scale Diversity", "音阶多样性"),
       body: s(
         "An extensive library of standard scales, plus the ability to build extended multi-note layouts. Scale range is a core part of how we support different musical needs.",
@@ -90,7 +90,7 @@ export const home = {
       ),
     },
     {
-      image: "/images/mg/feature-aftersales.jpg",
+      image: "/images/diff/diff-4.png",
       title: s("Comprehensive After-Sales", "完整售后"),
       body: s(
         "Maintenance guidance, replacement parts, and technical consultation stay available after delivery. The partnership includes the support structure, not only the instrument.",
@@ -98,7 +98,7 @@ export const home = {
       ),
     },
     {
-      image: "/images/mg/feature-partnership.jpg",
+      image: "/images/diff/diff-5.png",
       title: s("Partnership Mindset", "合作心态"),
       body: s(
         "Every relationship is treated as a long collaboration. Your business model sets the service, whether you teach, treat, resell, or build a brand.",
@@ -106,7 +106,7 @@ export const home = {
       ),
     },
     {
-      image: "/images/mg/feature-logistics.jpg",
+      image: "/images/diff/diff-6.png",
       title: s("Global Logistics Network", "全球物流"),
       body: s(
         "Shipping into Europe and beyond, including customs paperwork and delivery coordination, so you can stay with your own customers.",
@@ -187,7 +187,7 @@ export const home = {
   with: [
     {
       href: "/partnership/studios",
-      image: "/images/mg/partner-studios.jpg",
+      image: "/images/partners/partner-1.png",
       title: s("Handpan Studios", "手碟工作室"),
       body: s(
         "Stable multi-level stock, scale variety, optional branding, and after-sales that protect the studio’s own customer relationship.",
@@ -196,7 +196,7 @@ export const home = {
     },
     {
       href: "/partnership/healing",
-      image: "/images/mg/partner-healing.jpg",
+      image: "/images/partners/partner-2.png",
       title: s("Healing & Therapy Centers", "疗愈与治疗中心"),
       body: s(
         "A curated set for therapeutic work, consistent sound for meditation programs, maintenance support, and pricing for institutional orders.",
@@ -205,7 +205,7 @@ export const home = {
     },
     {
       href: "/partnership/educators",
-      image: "/images/mg/partner-teachers.jpg",
+      image: "/images/partners/partner-3.png",
       title: s("Teachers & Educators", "教师与教育者"),
       body: s(
         "Beginner instruments for learning, educational pricing, scale advice for a teaching path, and a route for students to upgrade.",
@@ -214,7 +214,7 @@ export const home = {
     },
     {
       href: "/partnership/online",
-      image: "/images/mg/partner-sellers.jpg",
+      image: "/images/partners/partner-4.png",
       title: s("Online Sellers", "线上卖家"),
       body: s(
         "Dropshipping and fulfillment, no warehouse of your own, steady availability, international shipping, and a library of listing assets.",
@@ -223,7 +223,7 @@ export const home = {
     },
     {
       href: "/partnership/artists",
-      image: "/images/mg/partner-artists.jpg",
+      image: "/images/partners/partner-5.png",
       title: s("Influencers & Artists", "创作者与艺术家"),
       body: s(
         "Performance-grade instruments, custom scale and finish options, and a long instrument relationship rather than a one-off sale.",
@@ -232,7 +232,7 @@ export const home = {
     },
     {
       href: "/partnership/oem",
-      image: "/images/mg/partner-oem.jpg",
+      image: "/images/partners/partner-6.png",
       title: s("OEM & Large-Scale Partners", "OEM 与大批量伙伴"),
       body: s(
         "Custom runs, white-label manufacturing, quality records your team can audit, and capacity that can grow with the order.",

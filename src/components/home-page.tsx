@@ -215,8 +215,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-paper px-5 py-24 md:px-8">
-        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+      <section className="relative overflow-hidden px-5 py-24 md:px-8">
+        <Image src="/images/map/map-2.png" alt="" fill sizes="100vw" className="object-cover opacity-25" />
+        <div className="absolute inset-0 bg-[#f7f9fb]/90" />
+        <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
           <div>
             <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">{home.processTitle[locale]}</h2>
             <p className="mt-4 text-muted">{home.processLead[locale]}</p>
@@ -236,8 +238,8 @@ export function HomePage({ locale }: { locale: Locale }) {
               ))}
             </ol>
           </div>
-          <div className="relative min-h-[420px] overflow-hidden rounded-[28px]">
-            <Image src="/images/detail.jpg" alt={home.processImageAlt[locale]} fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
+          <div className="relative min-h-[420px] overflow-hidden rounded-[28px] shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
+            <Image src="/images/life/craft.png" alt={home.processImageAlt[locale]} fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -245,7 +247,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <ScrollRotatePan alt={locale === "zh" ? "手碟" : "Handpan"} />
 
       <section className="relative overflow-hidden px-5 py-20 md:px-8 md:py-24">
-        <Image src="/images/mg/cta-bg.jpg" alt="" fill sizes="100vw" className="object-cover object-center" />
+        <Image src="/images/map/map-1.png" alt="" fill sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-black/72" />
         <div className="relative mx-auto w-full max-w-[980px] text-center text-white">
           <h2 className="text-[30px] font-bold leading-tight tracking-tight md:text-[42px]">{home.closeTitle[locale]}</h2>

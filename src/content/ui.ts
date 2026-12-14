@@ -118,5 +118,10 @@ export const ui = {
       s("Not sure yet", "尚未确定"),
     ],
   },
-  added: s("Added to cart", "已加入购物车"),
+  added: s("Added to your list", "已加入清单"),
+  addedTitle: s("Added to your list", "已加入清单"),
+  addedView: s("View list", "查看清单"),
+  addedContinue: s("Continue browsing", "继续浏览"),
+  addedQty: s("Qty", "数量"),
+  addedClose: s("Close", "关闭"),
 };

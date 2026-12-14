@@ -639,7 +639,7 @@ export const newsArticles = [
       "A note on a handpan is a fundamental and two harmonics, shaped by the hammer until they agree.",
       "手碟上的一个音，是基音和两个泛音，用锤子敲到它们彼此同意为止。",
     ),
-    image: "/images/life-tuning.png",
+    image: "/images/life/tuning.png",
     paragraphs: [
       s(
         "Handpan tuning is slow work. The person with the hammer is listening for three things at once: the fundamental, and two harmonics that have to sit in tune with it. If one of them is pushed too far, the note that seemed finished a minute ago opens up again.",
@@ -667,7 +667,7 @@ export const newsArticles = [
       "Not a larger catalogue. A smaller one that arrives sounding like the last order.",
       "不是更大的目录。是一份更小、但听起来和上一批一样的目录。",
     ),
-    image: "/images/life-workshop.png",
+    image: "/images/life/workshop.png",
     paragraphs: [
       s(
         "Most studio conversations start with scales and end with time. The teacher can sell a beautiful instrument once. They cannot rebuild a class around an instrument that will not be available in the same voice next month.",
@@ -691,7 +691,7 @@ export const newsArticles = [
       "Note count is not the same thing as musical range. The layout tells you how the instrument will feel under the hands.",
       "音数不等于音乐宽度。布局才会告诉你，这只琴在手里是什么感觉。",
     ),
-    image: "/images/life-bronze.png",
+    image: "/images/life/bronze.png",
     paragraphs: [
       s(
         "A scale name such as Kurd, Aegean, or Pygmy describes a family of intervals. The note count describes how much of that family is on the shell. A ten-note Kurd and a fourteen-note Kurd are related, but the second one asks for more accuracy in the hands and more care in the tuning.",
@@ -712,7 +712,7 @@ export const newsArticles = [
 export const partnerships = [
   {
     slug: "studios",
-    image: "/images/life-workshop.png",
+    image: "/images/partners/partner-1.png",
     title: s("Handpan Studios", "手碟工作室"),
     lead: s(
       "Stock you can teach from, scales your room can grow into, and after-sales that leave the student relationship with you.",
@@ -727,7 +727,7 @@ export const partnerships = [
   },
   {
     slug: "healing",
-    image: "/images/life-bronze.png",
+    image: "/images/partners/partner-2.png",
     title: s("Healing & Therapy Centers", "疗愈与治疗中心"),
     lead: s(
       "Instruments chosen to sit in the same tonal family, so a session menu can be wider without sounding accidental.",
@@ -742,7 +742,7 @@ export const partnerships = [
   },
   {
     slug: "educators",
-    image: "/images/life-tuning.png",
+    image: "/images/partners/partner-3.png",
     title: s("Teachers & Educators", "教师与教育者"),
     lead: s(
       "A path from the first nine notes to an extended instrument, with pricing that respects a classroom.",
@@ -757,7 +757,7 @@ export const partnerships = [
   },
   {
     slug: "online",
-    image: "/images/life-black.png",
+    image: "/images/partners/partner-4.png",
     title: s("Online Sellers", "线上卖家"),
     lead: s(
       "Sell the instrument without holding it. We pack, ship, and stand behind the sound.",
@@ -772,7 +772,7 @@ export const partnerships = [
   },
   {
     slug: "artists",
-    image: "/images/life-craft.png",
+    image: "/images/partners/partner-5.png",
     title: s("Influencers & Artists", "创作者与艺术家"),
     lead: s(
       "A performance instrument with a finish and a scale that belong to the work, not to a generic catalogue photo.",
@@ -787,7 +787,7 @@ export const partnerships = [
   },
   {
     slug: "oem",
-    image: "/images/life-showcase.png",
+    image: "/images/partners/partner-6.png",
     title: s("OEM & Large-Scale Partners", "OEM 与大批量伙伴"),
     lead: s(
       "Your brand on the instrument. Our workshop, records, and schedule underneath it.",

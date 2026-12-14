@@ -5,19 +5,20 @@ import {
   useContext,
   useCallback,
   useMemo,
-  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
 
 export type CartLine = { slug: string; qty: number };
+export type CartAdded = { slug: string; qty: number };
 
 type CartValue = {
   lines: CartLine[];
   count: number;
-  notice: string | null;
-  add: (slug: string, qty?: number, notice?: string) => void;
+  added: CartAdded | null;
+  add: (slug: string, qty?: number) => void;
+  dismissAdded: () => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
@@ -60,47 +61,41 @@ function write(lines: CartLine[]) {
 export function CartProvider({ children }: { children: ReactNode }) {
   const raw = useSyncExternalStore(subscribe, read, () => "[]");
   const lines = useMemo(() => parse(raw), [raw]);
-  const [notice, setNotice] = useState<string | null>(null);
-  const noticeTimer = useRef<number | null>(null);
+  const [added, setAdded] = useState<CartAdded | null>(null);
 
-  const showNotice = useCallback((message: string) => {
-    setNotice(message);
-    if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
-    noticeTimer.current = window.setTimeout(() => setNotice(null), 2400);
-  }, []);
+  const dismissAdded = useCallback(() => setAdded(null), []);
 
   const value = useMemo<CartValue>(
     () => ({
       lines,
       count: lines.reduce((sum, line) => sum + line.qty, 0),
-      notice,
-      add: (slug, qty = 1, message) => {
+      added,
+      dismissAdded,
+      add: (slug, qty = 1) => {
+        const nextQty = Math.max(1, Math.min(99, qty));
         const existing = lines.find((line) => line.slug === slug);
         const next = existing
-          ? lines.map((line) => (line.slug === slug ? { ...line, qty: line.qty + qty } : line))
-          : [...lines, { slug, qty }];
+          ? lines.map((line) =>
+              line.slug === slug ? { ...line, qty: Math.min(99, line.qty + nextQty) } : line,
+            )
+          : [...lines, { slug, qty: nextQty }];
         write(next);
-        if (message) showNotice(message);
+        setAdded({ slug, qty: nextQty });
       },
       setQty: (slug, qty) => {
-        write(qty <= 0 ? lines.filter((line) => line.slug !== slug) : lines.map((line) => (line.slug === slug ? { ...line, qty } : line)));
+        write(
+          qty <= 0
+            ? lines.filter((line) => line.slug !== slug)
+            : lines.map((line) => (line.slug === slug ? { ...line, qty } : line)),
+        );
       },
       remove: (slug) => write(lines.filter((line) => line.slug !== slug)),
       clear: () => write([]),
     }),
-    [lines, notice, showNotice],
+    [lines, added, dismissAdded],
   );
 
-  return (
-    <CartContext.Provider value={value}>
-      {children}
-      {notice ? (
-        <div role="status" className="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-sm text-white shadow-lg">
-          {notice}
-        </div>
-      ) : null}
-    </CartContext.Provider>
-  );
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
 export function useCart() {
